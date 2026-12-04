@@ -1,0 +1,43 @@
+name: ABAP (off-stack)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  abap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run abap:lint
+
+      - name: Transpile, ABAP Unit and coverage
+        run: npm run abap:test:coverage
+
+      - name: Allure report and ABAP Doc
+        if: always()
+        run: |
+          npm run abap:report || true
+          npm run abap:docs
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: abap-reports
+          path: |
+            test-results/
+            ctrf/
+            coverage/
+            allure-report/
+            abap-docs/
+          if-no-files-found: warn

@@ -1,0 +1,9 @@
+# off-stack ABAP (generated)
+node_modules/
+output/
+coverage/
+test-results/
+ctrf/
+allure-results/
+allure-report/
+abap-docs/

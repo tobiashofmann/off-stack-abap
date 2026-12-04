@@ -1,0 +1,21 @@
+{
+  "input_folder": ["src"],
+  "output_folder": "output",
+  "input_filter": [],
+  "libs": [
+    { "url": "https://github.com/open-abap/open-abap-core" },
+    { "url": "https://github.com/open-abap/open-abap-seo" }
+  ],
+  "write_unit_tests": true,
+  "write_source_map": true,
+  "options": {
+    "ignoreSyntaxCheck": false,
+    "addFilenames": true,
+    "addCommonJS": true,
+    "skip": [],
+    "unknownTypes": "runtimeError",
+    "populateTables": {
+      "reposrc": false
+    }
+  }
+}
